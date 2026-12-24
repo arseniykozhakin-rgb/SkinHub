@@ -3,389 +3,1240 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SkinHub — Коллекции</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LootHub — Моя коллекция</title>
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#0b0813;color:#f7f2ff;font-family:Inter,Arial,sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;z-index:5;background:#100b19ed;border-bottom:1px solid #ffffff15;padding:17px 7%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:800}
-.logo span{color:#a66bff}
-nav{display:flex;gap:22px;color:#b9aec8;font-size:13px}
-.hero{padding:80px 8%;background:radial-gradient(circle at 80% 20%,#49206b,transparent 45%)}
-.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.1;margin:20px 0}
-.hero h1 span{color:#b47cff}
-.hero p{color:#b9aec8;line-height:1.8;max-width:550px}
-.eyebrow{font-size:11px;color:#b47cff;font-weight:800;letter-spacing:2px}
-.btn{background:linear-gradient(120deg,#a45be8,#6030a8);color:white;border:0;border-radius:10px;padding:13px 20px;font-weight:700}
-section{padding:60px 7%}
-h2{font-size:32px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:0 7%}
-.stat,.panel,.card,.recommendation{background:#191222;border:1px solid #ffffff12;border-radius:14px;padding:20px}
-.stat span{display:block;color:#b9aec8;font-size:13px;margin-bottom:10px}
-.stat strong{font-size:24px}
-.muted{color:#aa9eb9;font-size:13px;line-height:1.7}
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:25px}
-.gallery-item{height:160px;border-radius:14px;overflow:hidden;position:relative;background:#21152f}
-.gallery-item img{width:100%;height:100%;object-fit:cover;transition:.3s}
-.gallery-item:hover img{transform:scale(1.06)}
-.gallery-item span{position:absolute;bottom:0;left:0;right:0;padding:25px 12px 12px;background:linear-gradient(transparent,#08040dcc);font-weight:700}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.search-row{display:flex;gap:8px;flex-wrap:wrap}
-input,select{background:#171020;border:1px solid #49345f;color:white;padding:12px;border-radius:9px;min-width:150px}
-input::placeholder{color:#93859f}
-.filters{display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:12px;margin:20px 0}
-.filter-box{display:grid;gap:7px}
-.filter-box label{font-size:12px;color:#b9aec8}
-.filter-box select{width:100%}
-.filter-buttons{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 22px}
-.filter{padding:9px 16px;border:1px solid #49345f;border-radius:22px;background:#171020;color:#ddd}
-.filter.active{background:#683a9c;border-color:#a66bff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.card{background:linear-gradient(145deg,#261634,#15101e);transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:#9b5de5}
-.art{height:145px;border-radius:10px;background:#21152f;margin-bottom:15px;overflow:hidden}
-.art img{width:100%;height:100%;object-fit:cover}
-.rarity{color:#c49aff;font-size:11px;font-weight:700;text-transform:uppercase}
-.price{display:block;margin:13px 0;font-size:19px}
-.actions{display:flex;gap:7px}
-.actions button{flex:1;background:#38204e;color:white;border:1px solid #69428f;padding:9px 5px;border-radius:8px;font-size:12px}
-.actions button:hover{background:#633b8c}
-.collection{display:grid;gap:10px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#191222;padding:15px;border-radius:10px}
-.item button{background:none;border:0;color:#d38bff}
-.total{display:flex;justify-content:space-between;border-top:1px solid #ffffff20;padding-top:20px;margin-top:20px;font-size:20px}
-.total strong{color:#c49aff}
-.recommendations{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px;margin-top:20px}
-footer{padding:30px 7%;border-top:1px solid #ffffff15;color:#aa9eb9;font-size:12px}
-.empty{color:#aa9eb9;padding:20px}
-@media(max-width:650px){
- header{padding:15px 5%}
- nav{gap:9px;font-size:10px}
- .stats{grid-template-columns:1fr;padding:0 5%}
- section{padding:45px 5%}
- .gallery{grid-template-columns:repeat(2,1fr)}
- .gallery-item{height:125px}
- .filters{grid-template-columns:1fr}
- .search-row{width:100%}
- .search-row input{flex:1;min-width:0}
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #090910;
+  --panel: #12121e;
+  --panel2: #19192a;
+  --border: #292940;
+  --purple: #9b70ff;
+  --purple2: #7545df;
+  --text: #f5f2ff;
+  --muted: #9994ae;
+  --green: #64e6a2;
+  --red: #ff6b82;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Inter, sans-serif;
+  background:
+    radial-gradient(ellipse at 50% -20%, #39205e 0%, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(9,9,16,.88);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  max-width: 1250px;
+  margin: auto;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--purple);
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  padding: 11px 17px;
+  border-radius: 11px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  color: white;
+  background: #28203c;
+  border-color: #59418a;
+}
+
+main {
+  max-width: 1250px;
+  padding: 35px 24px 80px;
+  margin: auto;
+}
+
+.page {
+  display: none;
+  animation: appear .25s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero {
+  padding: 45px;
+  border: 1px solid #49366f;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 80% 20%, #7041ad66, transparent 35%),
+    linear-gradient(120deg, #211832, #12121e);
+  margin-bottom: 28px;
+}
+
+.hero-label {
+  color: #c5aaff;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  margin-bottom: 14px;
+}
+
+.hero p {
+  color: #c0b8d4;
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.stat small {
+  color: var(--muted);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.stat strong {
+  font-size: 27px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin: 30px 0 20px;
+}
+
+.section-heading h2 {
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.search {
+  flex: 1;
+  min-width: 220px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: white;
+  padding: 14px 16px;
+  border-radius: 12px;
+  outline: none;
+}
+
+.search:focus,
+input:focus,
+select:focus {
+  border-color: var(--purple);
+}
+
+.select {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: white;
+  border-radius: 12px;
+  padding: 12px 15px;
+  outline: none;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.filter-btn {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.filter-btn.active {
+  background: #34244f;
+  border-color: var(--purple);
+  color: white;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 17px;
+}
+
+.item-card {
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  transition: .2s;
+}
+
+.item-card:hover {
+  transform: translateY(-5px);
+  border-color: #8060c9;
+  box-shadow: 0 12px 35px #0005;
+}
+
+.item-image {
+  height: 165px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 72px;
+  background:
+    radial-gradient(circle at center, var(--glow), transparent 65%),
+    #191927;
+}
+
+.item-info {
+  padding: 15px;
+}
+
+.item-category {
+  color: var(--purple);
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.item-info h3 {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.item-description {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  min-height: 36px;
+}
+
+.item-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  gap: 8px;
+}
+
+.price {
+  color: var(--green);
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.add-btn {
+  background: var(--purple2);
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.add-btn:hover {
+  background: #9568ff;
+}
+
+.remove-btn {
+  background: #48202d;
+  color: #ff9aaa;
+}
+
+.empty {
+  padding: 55px 20px;
+  text-align: center;
+  background: var(--panel);
+  border: 1px dashed var(--border);
+  border-radius: 17px;
+  color: var(--muted);
+  grid-column: 1 / -1;
+}
+
+.empty div {
+  font-size: 45px;
+  margin-bottom: 12px;
+}
+
+.collection-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+.side-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 22px;
+}
+
+.side-panel h3 {
+  margin-bottom: 20px;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  background: #090910;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  outline: none;
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  background: var(--purple2);
+  color: white;
+  border-radius: 11px;
+  font-weight: 800;
+}
+
+.primary-btn:hover {
+  background: #9568ff;
+}
+
+.progress {
+  height: 9px;
+  background: #282438;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7545df, #c19cff);
+  transition: .3s;
+}
+
+.budget-text {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.pick-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.pick-box h3 {
+  margin-bottom: 12px;
+}
+
+.pick-box p {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 13px;
+  margin-bottom: 17px;
+}
+
+.pick-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pick-controls select,
+.pick-controls input {
+  flex: 1;
+  min-width: 180px;
+  padding: 13px;
+  border-radius: 10px;
+  background: #090910;
+  border: 1px solid var(--border);
+  color: white;
+}
+
+.pick-controls button {
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  background: var(--purple2);
+  font-weight: 800;
+}
+
+.result-box {
+  min-height: 150px;
+  padding: 22px;
+  background: #171323;
+  border: 1px solid #49366f;
+  border-radius: 16px;
+}
+
+.result-box h3 {
+  margin-bottom: 12px;
+}
+
+.result-box p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  color: #716c83;
+  border-top: 1px solid var(--border);
+  padding: 25px;
+  font-size: 12px;
+}
+
+@media(max-width: 950px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 700px) {
+  .header-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  nav { width: 100%; }
+  .nav-btn { flex: 1; padding: 10px 7px; font-size: 12px; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .collection-layout { grid-template-columns: 1fr; }
+  .hero { padding: 27px; }
+  main { padding: 24px 14px 55px; }
+}
+
+@media(max-width: 420px) {
+  .grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
+
 <body>
 
 <header>
- <a class="logo" href="#">Skin<span>Hub</span></a>
- <nav>
-  <a href="#catalog">Каталог</a>
-  <a href="#collection">Коллекция</a>
-  <a href="#recommendations">Подбор</a>
- </nav>
- <strong>SH</strong>
+  <div class="header-inner">
+    <div class="logo">Loot<span>Hub</span></div>
+
+    <nav>
+      <button class="nav-btn active" data-page="catalog">Каталог</button>
+      <button class="nav-btn" data-page="collection">Коллекция</button>
+      <button class="nav-btn" data-page="pick">Подбор</button>
+    </nav>
+  </div>
 </header>
 
-<section class="hero">
- <p class="eyebrow">ТВОЯ ЦИФРОВАЯ КОЛЛЕКЦИЯ</p>
- <h1>Собери свою<br><span>идеальную коллекцию</span></h1>
- <p>Ищи предметы, изучай изображения, выбирай любимые варианты и собирай собственную коллекцию.</p>
- <a class="btn" href="#catalog">Открыть каталог</a>
+<main>
+
+<!-- КАТАЛОГ -->
+<section class="page active" id="catalog">
+
+  <div class="hero">
+    <div class="hero-label">ТВОЯ ЛИЧНАЯ БИБЛИОТЕКА</div>
+    <h1>Собери свою<br>идеальную коллекцию.</h1>
+    <p>
+      Добавляй предметы, отслеживай свою коллекцию,
+      планируй бюджет и находи интересные сочетания.
+    </p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <small>Предметов в каталоге</small>
+      <strong id="catalogCount">0</strong>
+    </div>
+    <div class="stat">
+      <small>В моей коллекции</small>
+      <strong id="collectionCount">0</strong>
+    </div>
+    <div class="stat">
+      <small>Стоимость коллекции</small>
+      <strong id="collectionValue">0 ₽</strong>
+    </div>
+    <div class="stat">
+      <small>Категорий</small>
+      <strong id="categoryCount">0</strong>
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <div>
+      <h2>Каталог предметов</h2>
+      <p>Найди интересные предметы для своей коллекции.</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <input
+      class="search"
+      id="searchInput"
+      placeholder="Поиск по названию..."
+      oninput="renderCatalog()"
+    >
+
+    <select class="select" id="sortSelect" onchange="renderCatalog()">
+      <option value="default">По умолчанию</option>
+      <option value="cheap">Сначала дешевле</option>
+      <option value="expensive">Сначала дороже</option>
+      <option value="name">По названию</option>
+    </select>
+  </div>
+
+  <div class="filters" id="filters"></div>
+
+  <div class="grid" id="catalogGrid"></div>
 </section>
 
-<div class="stats">
- <div class="stat"><span>Предметов в каталоге</span><strong id="count">0</strong></div>
- <div class="stat"><span>В коллекции</span><strong id="amount">0</strong></div>
- <div class="stat"><span>Стоимость коллекции</span><strong id="value">0 ₽</strong></div>
-</div>
+<!-- КОЛЛЕКЦИЯ -->
+<section class="page" id="collection">
 
-<section>
- <p class="eyebrow">ПОПУЛЯРНОЕ</p>
- <h2>Галерея коллекции</h2>
- <p class="muted">Изображения для вдохновения.</p>
- <div class="gallery">
-  <div class="gallery-item">
-   <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700" alt="Кристаллы">
-   <span>Кристаллы</span>
+  <div class="section-heading">
+    <div>
+      <h2>Моя коллекция</h2>
+      <p>Здесь находятся предметы, которые ты добавил.</p>
+    </div>
   </div>
-  <div class="gallery-item">
-   <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=700" alt="Искусство">
-   <span>Искусство</span>
+
+  <div class="collection-layout">
+    <div class="grid" id="collectionGrid"></div>
+
+    <aside class="side-panel">
+      <h3>Мой бюджет</h3>
+
+      <div class="field">
+        <label>Общий бюджет, ₽</label>
+        <input id="budgetInput" type="number" min="0" placeholder="Например, 5000">
+      </div>
+
+      <button class="primary-btn" onclick="saveBudget()">
+        Сохранить бюджет
+      </button>
+
+      <div style="margin-top:25px">
+        <div style="display:flex;justify-content:space-between;gap:10px">
+          <strong>Использовано</strong>
+          <strong id="budgetPercent">0%</strong>
+        </div>
+
+        <div class="progress">
+          <div class="progress-fill" id="budgetBar"></div>
+        </div>
+
+        <p class="budget-text" id="budgetInfo">
+          Укажи бюджет, чтобы увидеть статистику.
+        </p>
+      </div>
+
+      <div style="border-top:1px solid var(--border);margin-top:22px;padding-top:20px">
+        <p class="budget-text">
+          Твои данные сохраняются в локальном хранилище браузера.
+          Они останутся после перезагрузки страницы на этом устройстве.
+        </p>
+      </div>
+    </aside>
   </div>
-  <div class="gallery-item">
-   <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700" alt="Пейзаж">
-   <span>Пейзажи</span>
-  </div>
-  <div class="gallery-item">
-   <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=700" alt="Море">
-   <span>Морская серия</span>
-  </div>
- </div>
 </section>
 
-<section id="catalog">
- <div class="toolbar">
-  <div>
-   <p class="eyebrow">ВЫБИРАЙ ЛЮБИМЫЕ ПРЕДМЕТЫ</p>
-   <h2>Каталог</h2>
-  </div>
-  <div class="search-row">
-   <input id="search" placeholder="Название предмета...">
-   <button class="btn" id="searchBtn">Поиск</button>
-  </div>
- </div>
+<!-- ПОДБОР -->
+<section class="page" id="pick">
 
- <div class="filters">
-  <div class="filter-box">
-   <label for="category">Категория</label>
-   <select id="category">
-    <option value="Все">Все категории</option>
-    <option value="Карточки">Карточки</option>
-    <option value="Артефакты">Артефакты</option>
-    <option value="Косметика">Косметика</option>
-    <option value="Значки">Значки</option>
-   </select>
+  <div class="section-heading">
+    <div>
+      <h2>Подбор коллекции</h2>
+      <p>Настрой параметры и получи подходящие варианты.</p>
+    </div>
   </div>
-  <div class="filter-box">
-   <label for="type">Вид предмета</label>
-   <select id="type">
-    <option value="Все">Все виды</option>
-    <option value="Цифровая карточка">Цифровая карточка</option>
-    <option value="Кристалл">Кристалл</option>
-    <option value="Артефакт">Артефакт</option>
-    <option value="Декор">Декор</option>
-    <option value="Значок">Значок</option>
-   </select>
-  </div>
-  <div class="filter-box">
-   <label for="rarity">Редкость</label>
-   <select id="rarity">
-    <option value="Все">Любая редкость</option>
-    <option value="Обычная">Обычная</option>
-    <option value="Необычная">Необычная</option>
-    <option value="Редкая">Редкая</option>
-    <option value="Эпическая">Эпическая</option>
-    <option value="Легендарная">Легендарная</option>
-   </select>
-  </div>
- </div>
 
- <div class="filter-buttons">
-  <button class="filter active" data-rarity="Все">Все</button>
-  <button class="filter" data-rarity="Обычная">Обычная</button>
-  <button class="filter" data-rarity="Необычная">Необычная</button>
-  <button class="filter" data-rarity="Редкая">Редкая</button>
-  <button class="filter" data-rarity="Эпическая">Эпическая</button>
-  <button class="filter" data-rarity="Легендарная">Легендарная</button>
-  <button class="filter" id="reset">Сбросить фильтры</button>
- </div>
+  <div class="pick-box">
+    <h3>Режим 1 — собрать подборку</h3>
+    <p>
+      Выбери категорию и максимальную стоимость.
+      Система предложит несколько подходящих предметов.
+    </p>
 
- <p class="muted" id="result-count"></p>
- <div class="grid" id="catalog-grid"></div>
+    <div class="pick-controls">
+      <select id="pickCategory">
+        <option value="Все">Все категории</option>
+      </select>
+
+      <input
+        type="number"
+        id="pickBudget"
+        placeholder="Максимальная стоимость, ₽"
+        min="0"
+      >
+
+      <button onclick="makeCollection()">Подобрать</button>
+    </div>
+  </div>
+
+  <div class="pick-box">
+    <h3>Режим 2 — подобрать дополнения</h3>
+    <p>
+      Выбери предмет из своей коллекции.
+      Система предложит другие предметы той же категории.
+    </p>
+
+    <div class="pick-controls">
+      <select id="baseItem">
+        <option value="">Выбери предмет</option>
+      </select>
+
+      <button onclick="findMatches()">Найти дополнения</button>
+    </div>
+  </div>
+
+  <div class="result-box" id="pickResult">
+    <h3>Результат появится здесь</h3>
+    <p>Выбери один из режимов выше.</p>
+  </div>
+
 </section>
 
-<section id="collection" style="background:#100b19">
- <p class="eyebrow">ТВОЙ ЛИЧНЫЙ НАБОР</p>
- <h2>Моя коллекция</h2>
- <div class="panel" style="margin-bottom:20px">
-  <label for="budget">Бюджет, ₽ </label>
-  <input id="budget" type="number" min="0" value="1000">
-  <p id="budget-status" class="muted"></p>
- </div>
- <div class="collection" id="collection-list"></div>
- <div class="total"><span>Итого:</span><strong id="total">0 ₽</strong></div>
-</section>
-
-<section id="recommendations">
- <p class="eyebrow">УМНЫЙ ПОДБОР</p>
- <h2>Рекомендации</h2>
- <p class="muted">Демонстрационный подбор предметов по оставшемуся бюджету.</p>
- <button class="btn" id="recommend">Подобрать предметы</button>
- <div class="recommendations" id="recommendations-list"></div>
-</section>
+</main>
 
 <footer>
- <strong>SkinHub</strong>
- <p>Демонстрационный проект. Покупки и платежи недоступны.</p>
- <p>Цены условные, не являются реальными котировками.</p>
+  LootHub — твоя личная коллекция · Данные хранятся в браузере
 </footer>
 
 <script>
+
+// ------------------------------------
+// ДАННЫЕ КАТАЛОГА
+// ------------------------------------
+
 const items = [
- {id:1,name:"Violet Crystal",category:"Артефакты",type:"Кристалл",rarity:"Обычная",price:75,emoji:"💜",image:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600"},
- {id:2,name:"Neon Card",category:"Карточки",type:"Цифровая карточка",rarity:"Обычная",price:90,emoji:"🌈",image:"https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600"},
- {id:3,name:"Crimson Relic",category:"Артефакты",type:"Артефакт",rarity:"Эпическая",price:350,emoji:"🔴",image:"https://images.unsplash.com/photo-1549490349-8643362247b5?w=600"},
- {id:4,name:"Royal Galaxy",category:"Карточки",type:"Цифровая карточка",rarity:"Легендарная",price:490,emoji:"🌌",image:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=600"},
- {id:5,name:"Golden Star",category:"Значки",type:"Значок",rarity:"Редкая",price:420,emoji:"⭐",image:"https://images.unsplash.com/photo-1464802686167-b939a6910659?w=600"},
- {id:6,name:"Ice Crystal",category:"Артефакты",type:"Кристалл",rarity:"Обычная",price:60,emoji:"❄️",image:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600"},
- {id:7,name:"Dark Matter",category:"Косметика",type:"Декор",rarity:"Легендарная",price:499,emoji:"🌑",image:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=600"},
- {id:8,name:"Emerald Dream",category:"Артефакты",type:"Кристалл",rarity:"Эпическая",price:280,emoji:"💚",image:"https://images.unsplash.com/photo-1549490349-8643362247b5?w=600"},
- {id:9,name:"Purple Dream",category:"Карточки",type:"Цифровая карточка",rarity:"Необычная",price:85,emoji:"💜",image:"https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600"},
- {id:10,name:"Solar Flare",category:"Значки",type:"Значок",rarity:"Эпическая",price:390,emoji:"☀️",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600"},
- {id:11,name:"Night Sky",category:"Косметика",type:"Декор",rarity:"Обычная",price:55,emoji:"🌙",image:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=600"},
- {id:12,name:"Crystal Wave",category:"Артефакты",type:"Артефакт",rarity:"Легендарная",price:475,emoji:"💎",image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=600"}
+  {
+    id: 1,
+    name: "Кристалл Аметист",
+    category: "Кристаллы",
+    rarity: "Редкий",
+    price: 250,
+    icon: "💎",
+    glow: "#7745ff",
+    description: "Фиолетовый декоративный кристалл."
+  },
+  {
+    id: 2,
+    name: "Золотой значок",
+    category: "Значки",
+    rarity: "Эпический",
+    price: 450,
+    icon: "🏅",
+    glow: "#b68a2d",
+    description: "Коллекционный металлический значок."
+  },
+  {
+    id: 3,
+    name: "Лунный камень",
+    category: "Кристаллы",
+    rarity: "Обычный",
+    price: 100,
+    icon: "🌙",
+    glow: "#6477aa",
+    description: "Небольшой камень с лунным оттенком."
+  },
+  {
+    id: 4,
+    name: "Старинная монета",
+    category: "Артефакты",
+    rarity: "Редкий",
+    price: 320,
+    icon: "🪙",
+    glow: "#b48c47",
+    description: "Декоративная памятная монета."
+  },
+  {
+    id: 5,
+    name: "Сияющий цветок",
+    category: "Украшения",
+    rarity: "Эпический",
+    price: 600,
+    icon: "🌸",
+    glow: "#d65d9e",
+    description: "Яркий декоративный цветок."
+  },
+  {
+    id: 6,
+    name: "Сапфировая сфера",
+    category: "Кристаллы",
+    rarity: "Легендарный",
+    price: 900,
+    icon: "🔮",
+    glow: "#3869df",
+    description: "Синяя коллекционная сфера."
+  },
+  {
+    id: 7,
+    name: "Миниатюрная корона",
+    category: "Украшения",
+    rarity: "Редкий",
+    price: 380,
+    icon: "👑",
+    glow: "#bd8b39",
+    description: "Декоративная миниатюрная корона."
+  },
+  {
+    id: 8,
+    name: "Звёздный жетон",
+    category: "Значки",
+    rarity: "Обычный",
+    price: 80,
+    icon: "⭐",
+    glow: "#b5a64d",
+    description: "Небольшой памятный жетон."
+  },
+  {
+    id: 9,
+    name: "Древний свиток",
+    category: "Артефакты",
+    rarity: "Легендарный",
+    price: 1200,
+    icon: "📜",
+    glow: "#9b7547",
+    description: "Декоративный старинный свиток."
+  },
+  {
+    id: 10,
+    name: "Жемчужина",
+    category: "Украшения",
+    rarity: "Редкий",
+    price: 290,
+    icon: "🫧",
+    glow: "#72a8c9",
+    description: "Светлая коллекционная жемчужина."
+  },
+  {
+    id: 11,
+    name: "Изумруд",
+    category: "Кристаллы",
+    rarity: "Эпический",
+    price: 700,
+    icon: "🟢",
+    glow: "#32b77d",
+    description: "Зелёный декоративный кристалл."
+  },
+  {
+    id: 12,
+    name: "Памятная медаль",
+    category: "Значки",
+    rarity: "Легендарный",
+    price: 1500,
+    icon: "🏆",
+    glow: "#d2a13e",
+    description: "Особенная памятная награда."
+  }
 ];
 
-let collection = [];
-let activeRarity = "Все";
-let searchText = "";
+// ------------------------------------
+// СОСТОЯНИЕ И СОХРАНЕНИЕ
+// ------------------------------------
 
-const $ = s => document.querySelector(s);
-const money = n => n.toLocaleString("ru-RU") + " ₽";
-const total = () => collection.reduce((sum,item)=>sum+item.price,0);
+let collection = JSON.parse(
+  localStorage.getItem("loothub_collection") || "[]"
+);
 
-function renderCatalog(){
- const category = $("#category").value;
- const type = $("#type").value;
- const rarity = $("#rarity").value;
+let budget = Number(
+  localStorage.getItem("loothub_budget") || 0
+);
 
- const list = items.filter(item => {
-  const text = (item.name+" "+item.category+" "+item.type).toLowerCase();
-  return (category==="Все" || item.category===category) &&
-   (type==="Все" || item.type===type) &&
-   (rarity==="Все" || item.rarity===rarity) &&
-   (activeRarity==="Все" || item.rarity===activeRarity) &&
-   text.includes(searchText);
- });
+let activeFilter = "Все";
 
- $("#count").textContent = items.length;
- $("#result-count").textContent = "Найдено предметов: "+list.length;
+function saveData() {
+  localStorage.setItem(
+    "loothub_collection",
+    JSON.stringify(collection)
+  );
 
- $("#catalog-grid").innerHTML = list.length ? list.map(item=>`
-  <article class="card">
-   <div class="art">
-    <img src="${item.image}" alt="${item.name}" loading="lazy">
-   </div>
-   <span class="rarity">${item.rarity}</span>
-   <h3>${item.name}</h3>
-   <p class="muted">${item.category} · ${item.type}</p>
-   <strong class="price">${money(item.price)}</strong>
-   <div class="actions">
-    <button data-info="${item.id}">Подробнее</button>
-    <button data-add="${item.id}">Добавить</button>
-   </div>
-  </article>`).join("") :
-  '<p class="empty">Ничего не найдено. Попробуй изменить фильтры.</p>';
+  localStorage.setItem(
+    "loothub_budget",
+    String(budget)
+  );
+}
 
- document.querySelectorAll("[data-add]").forEach(button=>{
-  button.addEventListener("click",()=>add(+button.dataset.add));
- });
- document.querySelectorAll("[data-info]").forEach(button=>{
-  button.addEventListener("click",()=>{
-   const item=items.find(x=>x.id===+button.dataset.info);
-   alert(item.name+"\\nКатегория: "+item.category+"\\nРедкость: "+item.rarity+"\\nЦена: "+money(item.price));
+// ------------------------------------
+// НАВИГАЦИЯ
+// ------------------------------------
+
+document.querySelectorAll(".nav-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    const page = button.dataset.page;
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.classList.remove("active");
+    });
+
+    document.querySelectorAll(".page").forEach(section => {
+      section.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    document.getElementById(page).classList.add("active");
+
+    updateEverything();
   });
- });
+});
+
+// ------------------------------------
+// ФИЛЬТРЫ
+// ------------------------------------
+
+function createFilters() {
+  const categories = [
+    "Все",
+    ...new Set(items.map(item => item.category))
+  ];
+
+  document.getElementById("filters").innerHTML =
+    categories.map(category => `
+      <button
+        class="filter-btn ${activeFilter === category ? "active" : ""}"
+        onclick="setFilter('${category}')"
+      >
+        ${category}
+      </button>
+    `).join("");
+
+  document.getElementById("pickCategory").innerHTML =
+    categories.map(category => `
+      <option value="${category}">${category}</option>
+    `).join("");
 }
 
-function add(id){
- const item=items.find(x=>x.id===id);
- if(!item || collection.some(x=>x.id===id))return;
- collection.push(item);
- renderCollection();
+function setFilter(category) {
+  activeFilter = category;
+  createFilters();
+  renderCatalog();
 }
 
-function remove(id){
- collection=collection.filter(x=>x.id!==id);
- renderCollection();
+// ------------------------------------
+// КАРТОЧКА ПРЕДМЕТА
+// ------------------------------------
+
+function createCard(item, inCollection = false) {
+  return `
+    <article class="item-card">
+      <div
+        class="item-image"
+        style="--glow:${item.glow}"
+      >
+        ${item.icon}
+      </div>
+
+      <div class="item-info">
+        <div class="item-category">
+          ${item.category} · ${item.rarity}
+        </div>
+
+        <h3>${item.name}</h3>
+
+        <p class="item-description">
+          ${item.description}
+        </p>
+
+        <div class="item-bottom">
+          <span class="price">${item.price} ₽</span>
+
+          <button
+            class="add-btn ${inCollection ? "remove-btn" : ""}"
+            onclick="${inCollection
+              ? `removeItem(${item.id})`
+              : `addItem(${item.id})`}"
+          >
+            ${inCollection ? "Убрать" : "Добавить"}
+          </button>
+        </div>
+      </div>
+    </article>
+  `;
 }
 
-function renderCollection(){
- $("#amount").textContent=collection.length;
- $("#value").textContent=money(total());
- $("#total").textContent=money(total());
+// ------------------------------------
+// ОТОБРАЖЕНИЕ КАТАЛОГА
+// ------------------------------------
 
- $("#collection-list").innerHTML=collection.length ?
- collection.map(item=>`
-  <div class="item">
-   <div><strong>${item.name}</strong><p class="muted">${item.category} · ${item.rarity}</p></div>
-   <div><strong>${money(item.price)}</strong> <button data-remove="${item.id}">Убрать</button></div>
-  </div>`).join("") :
- '<p class="muted">Коллекция пока пустая. Добавь предмет из каталога.</p>';
+function renderCatalog() {
+  const search = document
+    .getElementById("searchInput")
+    .value.toLowerCase()
+    .trim();
 
- document.querySelectorAll("[data-remove]").forEach(button=>{
-  button.addEventListener("click",()=>remove(+button.dataset.remove));
- });
- updateBudget();
-}
+  const sort = document.getElementById("sortSelect").value;
 
-function updateBudget(){
- const budget=Math.max(0,Number($("#budget").value)||0);
- const remaining=budget-total();
- $("#budget-status").textContent=remaining>=0 ?
-  "Осталось "+money(remaining) :
-  "Превышение бюджета: "+money(-remaining);
-}
+  let filtered = items.filter(item => {
+    const matchesSearch =
+      item.name.toLowerCase().includes(search) ||
+      item.category.toLowerCase().includes(search);
 
-function recommend(){
- const remaining=Math.max(0,Number($("#budget").value)||0)-total();
- const choices=items.filter(item=>
-  !collection.some(x=>x.id===item.id)&&item.price<=remaining
- ).sort((a,b)=>b.price-a.price).slice(0,4);
+    const matchesCategory =
+      activeFilter === "Все" ||
+      item.category === activeFilter;
 
- $("#recommendations-list").innerHTML=choices.length ?
- choices.map(item=>`
-  <article class="recommendation">
-   <div class="art"><img src="${item.image}" alt="${item.name}"></div>
-   <span class="rarity">${item.rarity}</span>
-   <h3>${item.name}</h3>
-   <p class="muted">${item.category}</p>
-   <strong>${money(item.price)}</strong><br><br>
-   <button class="btn" data-rec="${item.id}">Добавить</button>
-  </article>`).join("") :
- '<p class="muted">Подходящих вариантов нет. Измени бюджет.</p>';
-
- document.querySelectorAll("[data-rec]").forEach(button=>{
-  button.addEventListener("click",()=>{
-   add(+button.dataset.rec);
-   recommend();
+    return matchesSearch && matchesCategory;
   });
- });
+
+  if (sort === "cheap") {
+    filtered.sort((a, b) => a.price - b.price);
+  }
+
+  if (sort === "expensive") {
+    filtered.sort((a, b) => b.price - a.price);
+  }
+
+  if (sort === "name") {
+    filtered.sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  const grid = document.getElementById("catalogGrid");
+
+  grid.innerHTML = filtered.length
+    ? filtered.map(item => createCard(item)).join("")
+    : `<div class="empty">
+        <div>🔎</div>
+        Ничего не найдено. Попробуй изменить запрос.
+       </div>`;
 }
 
-$("#searchBtn").addEventListener("click",()=>{
- searchText=$("#search").value.trim().toLowerCase();
- renderCatalog();
-});
-$("#search").addEventListener("keydown",e=>{
- if(e.key==="Enter"){
-  searchText=$("#search").value.trim().toLowerCase();
+// ------------------------------------
+// ДОБАВЛЕНИЕ И УДАЛЕНИЕ
+// ------------------------------------
+
+function addItem(id) {
+  if (collection.includes(id)) {
+    alert("Этот предмет уже есть в коллекции!");
+    return;
+  }
+
+  collection.push(id);
+  saveData();
+  updateEverything();
+}
+
+function removeItem(id) {
+  collection = collection.filter(itemId => itemId !== id);
+  saveData();
+  updateEverything();
+}
+
+// ------------------------------------
+// КОЛЛЕКЦИЯ
+// ------------------------------------
+
+function renderCollection() {
+  const selected = items.filter(item =>
+    collection.includes(item.id)
+  );
+
+  const grid = document.getElementById("collectionGrid");
+
+  grid.innerHTML = selected.length
+    ? selected.map(item => createCard(item, true)).join("")
+    : `<div class="empty">
+        <div>📦</div>
+        Коллекция пока пустая.
+        <br><br>
+        Перейди в каталог и добавь первый предмет!
+       </div>`;
+}
+
+// ------------------------------------
+// БЮДЖЕТ
+// ------------------------------------
+
+function saveBudget() {
+  const value = Number(
+    document.getElementById("budgetInput").value
+  );
+
+  if (!Number.isFinite(value) || value < 0) {
+    alert("Введи корректный бюджет.");
+    return;
+  }
+
+  budget = value;
+  saveData();
+  updateBudget();
+}
+
+function updateBudget() {
+  const total = items
+    .filter(item => collection.includes(item.id))
+    .reduce((sum, item) => sum + item.price, 0);
+
+  const percent = budget > 0
+    ? Math.min(100, Math.round(total / budget * 100))
+    : 0;
+
+  document.getElementById("budgetInput").value = budget || "";
+
+  document.getElementById("budgetPercent").textContent =
+    percent + "%";
+
+  document.getElementById("budgetBar").style.width =
+    percent + "%";
+
+  const info = document.getElementById("budgetInfo");
+
+  if (budget <= 0) {
+    info.textContent = "Укажи бюджет, чтобы увидеть статистику.";
+  } else {
+    info.textContent =
+      `В коллекции на ${total} ₽. ` +
+      `Остаток бюджета: ${budget - total} ₽.`;
+  }
+}
+
+// ------------------------------------
+// РЕЖИМ ПОДБОРА 1
+// ------------------------------------
+
+function makeCollection() {
+  const category =
+    document.getElementById("pickCategory").value;
+
+  const maxPrice = Number(
+    document.getElementById("pickBudget").value
+  );
+
+  if (!Number.isFinite(maxPrice) || maxPrice <= 0) {
+    alert("Введи максимальную стоимость.");
+    return;
+  }
+
+  const result = items.filter(item => {
+    const categoryMatch =
+      category === "Все" || item.category === category;
+
+    return categoryMatch &&
+      item.price <= maxPrice;
+  });
+
+  const resultBox = document.getElementById("pickResult");
+
+  if (!result.length) {
+    resultBox.innerHTML = `
+      <h3>Подходящих предметов нет</h3>
+      <p>Попробуй увеличить бюджет или выбрать другую категорию.</p>
+    `;
+    return;
+  }
+
+  resultBox.innerHTML = `
+    <h3>Найдено предметов: ${result.length}</h3>
+    <p>Подходящие варианты по твоим параметрам:</p>
+
+    <div class="grid" style="margin-top:20px">
+      ${result.map(item => createCard(item)).join("")}
+    </div>
+  `;
+}
+
+// ------------------------------------
+// РЕЖИМ ПОДБОРА 2
+// ------------------------------------
+
+function updateBaseItems() {
+  const select = document.getElementById("baseItem");
+
+  const selected = items.filter(item =>
+    collection.includes(item.id)
+  );
+
+  select.innerHTML = selected.length
+    ? selected.map(item => `
+        <option value="${item.id}">
+          ${item.name}
+        </option>
+      `).join("")
+    : `<option value="">Сначала добавь предметы в коллекцию</option>`;
+}
+
+function findMatches() {
+  const id = Number(
+    document.getElementById("baseItem").value
+  );
+
+  const base = items.find(item => item.id === id);
+
+  const resultBox = document.getElementById("pickResult");
+
+  if (!base) {
+    resultBox.innerHTML = `
+      <h3>Не выбран предмет</h3>
+      <p>Сначала добавь что-нибудь в коллекцию.</p>
+    `;
+    return;
+  }
+
+  const matches = items.filter(item =>
+    item.category === base.category &&
+    item.id !== base.id
+  );
+
+  resultBox.innerHTML = `
+    <h3>Подбор к предмету: ${base.name}</h3>
+    <p>
+      Категория: ${base.category}.
+      Вот другие предметы этой категории:
+    </p>
+
+    <div class="grid" style="margin-top:20px">
+      ${matches.length
+        ? matches.map(item => createCard(item)).join("")
+        : `<div class="empty">Пока нет других вариантов.</div>`}
+    </div>
+  `;
+}
+
+// ------------------------------------
+// СТАТИСТИКА
+// ------------------------------------
+
+function updateStats() {
+  const total = items
+    .filter(item => collection.includes(item.id))
+    .reduce((sum, item) => sum + item.price, 0);
+
+  document.getElementById("catalogCount").textContent =
+    items.length;
+
+  document.getElementById("collectionCount").textContent =
+    collection.length;
+
+  document.getElementById("collectionValue").textContent =
+    total.toLocaleString("ru-RU") + " ₽";
+
+  document.getElementById("categoryCount").textContent =
+    new Set(items.map(item => item.category)).size;
+}
+
+// ------------------------------------
+// ОБНОВЛЕНИЕ ВСЕГО САЙТА
+// ------------------------------------
+
+function updateEverything() {
   renderCatalog();
- }
-});
-$("#category").addEventListener("change",renderCatalog);
-$("#type").addEventListener("change",renderCatalog);
-$("#rarity").addEventListener("change",renderCatalog);
-$("#budget").addEventListener("input",updateBudget);
-$("#recommend").addEventListener("click",recommend);
+  renderCollection();
+  updateStats();
+  updateBudget();
+  updateBaseItems();
+}
 
-document.querySelectorAll("[data-rarity]").forEach(button=>{
- button.addEventListener("click",()=>{
-  activeRarity=button.dataset.rarity;
-  document.querySelectorAll("[data-rarity]").forEach(x=>x.classList.remove("active"));
-  button.classList.add("active");
-  renderCatalog();
- });
-});
+// ------------------------------------
+// ЗАПУСК
+// ------------------------------------
 
-$("#reset").addEventListener("click",()=>{
- $("#search").value="";
- searchText="";
- $("#category").value="Все";
- $("#type").value="Все";
- $("#rarity").value="Все";
- activeRarity="Все";
- document.querySelectorAll("[data-rarity]").forEach(x=>x.classList.remove("active"));
- document.querySelector('[data-rarity="Все"]').classList.add("active");
- renderCatalog();
-});
+createFilters();
+updateEverything();
 
-renderCatalog();
-renderCollection();
 </script>
 </body>
 </html>
