@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkinHub — CS2 Collection</title>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+*{box-sizing:border-box}
+body{margin:0;background:#0b0813;color:#f7f2ff;font-family:Inter,Arial,sans-serif}
+html{scroll-behavior:smooth}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:5;background:#100b19ed;border-bottom:1px solid #ffffff15;padding:18px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:800}
+.logo span{color:#a66bff}
+nav{display:flex;gap:22px;color:#b9aec8;font-size:13px}
+.hero{padding:90px 8%;background:radial-gradient(circle at 80% 20%,#49206b,transparent 45%)}
+.hero h1{font-size:clamp(40px,7vw,70px);line-height:1.1;margin:20px 0}
+.hero h1 span{color:#b47cff}
+.hero p{color:#b9aec8;line-height:1.8;max-width:500px}
+.eyebrow{font-size:11px;color:#b47cff;font-weight:800;letter-spacing:2px}
+.btn{background:linear-gradient(120deg,#a45be8,#6030a8);color:white;border:0;border-radius:10px;padding:13px 20px;font-weight:700}
+section{padding:65px 7%}
+h2{font-size:32px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:0 7%}
+.stat,.panel,.card,.recommendation{background:#191222;border:1px solid #ffffff12;border-radius:14px;padding:20px}
+.stat span{display:block;color:#b9aec8;font-size:13px;margin-bottom:10px}
+.stat strong{font-size:24px}
+.toolbar{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+input{background:#171020;border:1px solid #49345f;color:white;padding:12px;border-radius:9px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
+.filter{padding:9px 16px;border:1px solid #49345f;border-radius:22px;background:#171020;color:#ddd}
+.filter.active{background:#683a9c;border-color:#a66bff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:linear-gradient(145deg,#261634,#15101e);transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#9b5de5}
+.art{height:120px;border-radius:10px;background:radial-gradient(circle,#63368a,#21152f);display:grid;place-items:center;font-size:48px;margin-bottom:15px}
+.rarity{color:#c49aff;font-size:11px;font-weight:700;text-transform:uppercase}
+.muted{color:#aa9eb9;font-size:13px;line-height:1.7}
+.price{display:block;margin:13px 0;font-size:19px}
+.actions{display:flex;gap:7px}
+.actions button{flex:1;background:#38204e;color:white;border:1px solid #69428f;padding:9px 5px;border-radius:8px;font-size:12px}
+.actions button:hover{background:#633b8c}
+.collection{display:grid;gap:10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#191222;padding:15px;border-radius:10px}
+.item button{background:none;border:0;color:#d38bff}
+.total{display:flex;justify-content:space-between;border-top:1px solid #ffffff20;padding-top:20px;margin-top:20px;font-size:20px}
+.total strong{color:#c49aff}
+.recommendations{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px;margin-top:20px}
+footer{padding:30px 7%;border-top:1px solid #ffffff15;color:#aa9eb9;font-size:12px}
+.modal{position:fixed;inset:0;z-index:10;background:#05030bed;display:grid;place-items:center;padding:20px}
+.modal.hidden{display:none}
+.modal-content{position:relative;width:min(850px,100%);background:#191222;padding:25px;border-radius:18px;display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+#viewer{height:330px;overflow:hidden;border-radius:12px;background:#0d0915}
+#viewer canvas{display:block}
+.close{position:absolute;right:12px;top:8px;background:none;border:0;color:white;font-size:28px}
+@media(max-width:650px){
+ header{padding:15px 5%}nav{gap:9px;font-size:10px}
+ .stats{grid-template-columns:1fr;padding:0 5%}
+ section{padding:50px 5%}
+ .modal-content{grid-template-columns:1fr;max-height:90vh;overflow:auto}
+ #viewer{height:250px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <a class="logo" href="#">Skin<span>Hub</span></a>
+ <nav>
+  <a href="#catalog">Каталог</a>
+  <a href="#collection">Коллекция</a>
+  <a href="#recommendations">Подбор</a>
+ </nav>
+ <strong>SH</strong>
+</header>
+
+<section class="hero">
+ <p class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ CS2</p>
+ <h1>Собери свой<br><span>идеальный инвентарь</span></h1>
+ <p>Создавай коллекции, изучай демонстрационные 3D-модели и рассчитывай стоимость своего набора.</p>
+ <a class="btn" href="#catalog">Открыть каталог</a>
+</section>
+
+<div class="stats">
+ <div class="stat"><span>Скинов в каталоге</span><strong id="count">0</strong></div>
+ <div class="stat"><span>В коллекции</span><strong id="amount">0</strong></div>
+ <div class="stat"><span>Стоимость коллекции</span><strong id="value">0 ₽</strong></div>
+</div>
+
+<section id="catalog">
+ <div class="toolbar">
+  <div><p class="eyebrow">ВЫБИРАЙ СВОИ СКИНЫ</p><h2>Каталог</h2></div>
+  <input id="search" placeholder="Поиск скина...">
+ </div>
+ <div class="filters">
+  <button class="filter active" data-filter="Все">Все</button>
+  <button class="filter" data-filter="Standard">Standard</button>
+  <button class="filter" data-filter="Exotic">Exotic</button>
+  <button class="filter" data-filter="Premium">Premium</button>
+ </div>
+ <div class="grid" id="catalog-grid"></div>
+</section>
+
+<section id="collection" style="background:#100b19">
+ <p class="eyebrow">ТВОЙ ЛИЧНЫЙ НАБОР</p>
+ <h2>Моя коллекция</h2>
+ <div class="panel" style="margin-bottom:20px">
+  <label for="budget">Бюджет, ₽ </label>
+  <input id="budget" type="number" min="0" value="1000">
+  <p id="budget-status" class="muted"></p>
+ </div>
+ <div class="collection" id="collection-list"></div>
+ <div class="total"><span>Итого:</span><strong id="total">0 ₽</strong></div>
+</section>
+
+<section id="recommendations">
+ <p class="eyebrow">УМНЫЙ ПОДБОР</p>
+ <h2>Рекомендации</h2>
+ <p class="muted">Подбор вариантов по оставшемуся бюджету. Это демонстрационный алгоритм, а не подключённая нейросеть.</p>
+ <button class="btn" id="recommend">Подобрать скины</button>
+ <div class="recommendations" id="recommendations-list"></div>
+</section>
+
+<footer>
+ <strong>SkinHub</strong>
+ <p>Демонстрационный проект. Покупки, платежи и пополнения недоступны.</p>
+ <p>Цены условные, не являются котировками торговой площадки.</p>
+</footer>
+
+<div class="modal hidden" id="modal">
+ <div class="modal-content">
+  <button class="close" id="close">×</button>
+  <div id="viewer"></div>
+  <div>
+   <p class="eyebrow">3D ПРОСМОТР</p>
+   <h2 id="modal-name"></h2>
+   <p class="muted" id="modal-info"></p>
+   <strong id="modal-price"></strong>
+   <p class="muted">Демонстрационная модель, не официальная модель CS2. Вращай мышью, приближай колёсиком.</p>
+  </div>
+ </div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const skins=[
+ {id:1,name:'Violet Phantom',weapon:'AK-47',rarity:'Standard',price:75,icon:'🔮',color:0x934cff},
+ {id:2,name:'Neon Pulse',weapon:'M4A1-S',rarity:'Standard',price:90,icon:'⚡',color:0x16d9ff},
+ {id:3,name:'Crimson Shadow',weapon:'AWP',rarity:'Exotic',price:350,icon:'🔥',color:0xe13c5b},
+ {id:4,name:'Royal Galaxy',weapon:'USP-S',rarity:'Premium',price:490,icon:'🌌',color:0x9b55ff},
+ {id:5,name:'Golden Storm',weapon:'Desert Eagle',rarity:'Exotic',price:420,icon:'✨',color:0xffbd45},
+ {id:6,name:'Ice Crystal',weapon:'Glock-18',rarity:'Standard',price:60,icon:'❄️',color:0x6ce7ff},
+ {id:7,name:'Dark Matter',weapon:'M4A4',rarity:'Premium',price:499,icon:'🌑',color:0x7743c8},
+ {id:8,name:'Toxic Green',weapon:'P90',rarity:'Exotic',price:280,icon:'☢️',color:0x78ed5c},
+ {id:9,name:'Purple Dream',weapon:'Glock-18',rarity:'Standard',price:85,icon:'💜',color:0xb45cff},
+ {id:10,name:'Solar Flare',weapon:'AWP',rarity:'Exotic',price:390,icon:'☀️',color:0xff8a35},
+ {id:11,name:'Night Runner',weapon:'MP9',rarity:'Standard',price:55,icon:'🌙',color:0x5e64bd},
+ {id:12,name:'Crystal Wave',weapon:'M4A1-S',rarity:'Premium',price:475,icon:'💎',color:0x3cd6d0}
+];
+
+let collection=[];
+let filter='Все';
+let renderer=null;
+let controls=null;
+let frame=null;
+let observer=null;
+
+const $=s=>document.querySelector(s);
+const money=n=>n.toLocaleString('ru-RU')+' ₽';
+const total=()=>collection.reduce((sum,s)=>sum+s.price,0);
+
+function renderCatalog(){
+ const q=$('#search').value.toLowerCase();
+ const list=skins.filter(s=>
+  (filter==='Все'||s.rarity===filter)&&
+  (s.name.toLowerCase().includes(q)||s.weapon.toLowerCase().includes(q))
+ );
+ $('#count').textContent=skins.length;
+ $('#catalog-grid').innerHTML=list.length?list.map(s=>`
+  <article class="card">
+   <div class="art">${s.icon}</div>
+   <span class="rarity">${s.rarity}</span>
+   <h3>${s.name}</h3>
+   <p class="muted">${s.weapon}</p>
+   <strong class="price">${money(s.price)}</strong>
+   <div class="actions">
+    <button data-view="${s.id}">3D просмотр</button>
+    <button data-add="${s.id}">Добавить</button>
+   </div>
+  </article>`).join(''):'<p class="muted">Ничего не найдено.</p>';
+
+ document.querySelectorAll('[data-view]').forEach(b=>
+  b.addEventListener('click',()=>openViewer(+b.dataset.view))
+ );
+ document.querySelectorAll('[data-add]').forEach(b=>
+  b.addEventListener('click',()=>add(+b.dataset.add))
+ );
+}
+
+function add(id){
+ const s=skins.find(x=>x.id===id);
+ if(!s||collection.some(x=>x.id===id))return;
+ collection.push(s);
+ renderCollection();
+}
+
+function remove(id){
+ collection=collection.filter(x=>x.id!==id);
+ renderCollection();
+}
+
+function renderCollection(){
+ $('#amount').textContent=collection.length;
+ $('#value').textContent=money(total());
+ $('#total').textContent=money(total());
+
+ $('#collection-list').innerHTML=collection.length?
+ collection.map(s=>`
+  <div class="item">
+   <div><strong>${s.name}</strong><p class="muted">${s.weapon} · ${s.rarity}</p></div>
+   <div><strong>${money(s.price)}</strong> <button data-remove="${s.id}">Убрать</button></div>
+  </div>`).join(''):
+ '<p class="muted">Коллекция пока пустая. Добавь скин из каталога.</p>';
+
+ document.querySelectorAll('[data-remove]').forEach(b=>
+  b.addEventListener('click',()=>remove(+b.dataset.remove))
+ );
+ updateBudget();
+}
+
+function updateBudget(){
+ const budget=Math.max(0,Number($('#budget').value)||0);
+ const remaining=budget-total();
+ $('#budget-status').textContent=remaining>=0?
+  `Осталось ${money(remaining)}`:
+  `Превышение бюджета: ${money(-remaining)}`;
+}
+
+function recommend(){
+ const remaining=Math.max(0,Number($('#budget').value)||0)-total();
+ const choices=skins.filter(s=>
+  !collection.some(x=>x.id===s.id)&&s.price<=remaining
+ ).sort((a,b)=>b.price-a.price).slice(0,4);
+
+ $('#recommendations-list').innerHTML=choices.length?
+ choices.map(s=>`
+  <article class="recommendation">
+   <div class="art">${s.icon}</div>
+   <span class="rarity">${s.rarity}</span>
+   <h3>${s.name}</h3>
+   <p class="muted">${s.weapon}</p>
+   <strong>${money(s.price)}</strong><br><br>
+   <button class="btn" data-rec="${s.id}">Добавить в коллекцию</button>
+  </article>`).join(''):
+ '<p class="muted">Подходящих вариантов нет. Измени бюджет.</p>';
+
+ document.querySelectorAll('[data-rec]').forEach(b=>
+  b.addEventListener('click',()=>{
+   add(+b.dataset.rec);
+   recommend();
+  })
+ );
+}
+
+function destroyViewer(){
+ if(frame!==null)cancelAnimationFrame(frame);
+ if(observer)observer.disconnect();
+ if(controls)controls.dispose();
+ if(renderer){
+  renderer.dispose();
+  renderer.domElement.remove();
+ }
+ frame=null;
+ observer=null;
+ controls=null;
+ renderer=null;
+}
+
+function openViewer(id){
+ const s=skins.find(x=>x.id===id);
+ if(!s)return;
+
+ $('#modal-name').textContent=s.name;
+ $('#modal-info').textContent=s.weapon+' · '+s.rarity;
+ $('#modal-price').textContent=money(s.price);
+ $('#modal').classList.remove('hidden');
+
+ destroyViewer();
+
+ const box=$('#viewer');
+ const scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x0d0915);
+
+ const camera=new THREE.PerspectiveCamera(45,box.clientWidth/box.clientHeight,.1,100);
+ camera.position.set(3,2,5);
+
+ renderer=new THREE.WebGLRenderer({antialias:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.setSize(box.clientWidth,box.clientHeight);
+ box.appendChild(renderer.domElement);
+
+ controls=new OrbitControls(camera,renderer.domElement);
+ controls.enableDamping=true;
+ controls.minDistance=3;
+ controls.maxDistance=9;
+
+ scene.add(new THREE.AmbientLight(0xffffff,1.5));
+
+ const light=new THREE.DirectionalLight(0xffffff,3);
+ light.position.set(3,5,4);
+ scene.add(light);
+
+ const material=new THREE.MeshStandardMaterial({
+  color:s.color,metalness:.65,roughness:.3
+ });
+
+ const model=new THREE.Group();
+ scene.add(model);
+
+ const body=new THREE.Mesh(new THREE.BoxGeometry(2.8,.35,.55),material);
+ model.add(body);
+
+ const barrel=new THREE.Mesh(
+  new THREE.CylinderGeometry(.08,.08,1.5,16),
+  new THREE.MeshStandardMaterial({color:0x888888,metalness:.8})
+ );
+ barrel.rotation.z=Math.PI/2;
+ barrel.position.x=1.9;
+ model.add(barrel);
+
+ const handle=new THREE.Mesh(
+  new THREE.BoxGeometry(.45,.8,.4),
+  new THREE.MeshStandardMaterial({color:0x30233d})
+ );
+ handle.position.set(-.6,-.45,0);
+ handle.rotation.z=-.25;
+ model.add(handle);
+
+ const stock=new THREE.Mesh(
+  new THREE.BoxGeometry(.8,.3,.4),
+  new THREE.MeshStandardMaterial({color:0x30233d})
+ );
+ stock.position.x=-1.7;
+ model.add(stock);
+
+ const grid=new THREE.GridHelper(10,10,0x573477,0x251a33);
+ grid.position.y=-1;
+ scene.add(grid);
+
+ function animate(){
+  frame=requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene,camera);
+ }
+ animate();
+
+ observer=new ResizeObserver(()=>{
+  if(!renderer)return;
+  const w=box.clientWidth,h=box.clientHeight;
+  camera.aspect=w/h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w,h);
+ });
+ observer.observe(box);
+}
+
+function closeViewer(){
+ $('#modal').classList.add('hidden');
+ destroyViewer();
+}
+
+document.querySelectorAll('[data-filter]').forEach(b=>
+ b.addEventListener('click',()=>{
+  filter=b.dataset.filter;
+  document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  renderCatalog();
+ })
+);
+
+$('#search').addEventListener('input',renderCatalog);
+$('#budget').addEventListener('input',updateBudget);
+$('#recommend').addEventListener('click',recommend);
+$('#close').addEventListener('click',closeViewer);
+
+$('#modal').addEventListener('click',e=>{
+ if(e.target.id==='modal')closeViewer();
+});
+
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')closeViewer();
+});
+
+renderCatalog();
+renderCollection();
+</script>
+</body>
+</html>
