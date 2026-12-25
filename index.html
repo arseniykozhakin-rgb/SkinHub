@@ -4,1239 +4,428 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LootHub — Моя коллекция</title>
-
+<title>CS2 Hub</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
-:root {
-  --bg: #090910;
-  --panel: #12121e;
-  --panel2: #19192a;
-  --border: #292940;
-  --purple: #9b70ff;
-  --purple2: #7545df;
-  --text: #f5f2ff;
-  --muted: #9994ae;
-  --green: #64e6a2;
-  --red: #ff6b82;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Inter, sans-serif;
-  background:
-    radial-gradient(ellipse at 50% -20%, #39205e 0%, transparent 55%),
-    var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-}
-
-button, input, select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(9,9,16,.88);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border);
-}
-
-.header-inner {
-  max-width: 1250px;
-  margin: auto;
-  padding: 18px 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: -1px;
-}
-
-.logo span {
-  color: var(--purple);
-}
-
-nav {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.nav-btn {
-  background: transparent;
-  border: 1px solid transparent;
-  color: var(--muted);
-  padding: 11px 17px;
-  border-radius: 11px;
-  font-weight: 700;
-  transition: .2s;
-}
-
-.nav-btn:hover,
-.nav-btn.active {
-  color: white;
-  background: #28203c;
-  border-color: #59418a;
-}
-
-main {
-  max-width: 1250px;
-  padding: 35px 24px 80px;
-  margin: auto;
-}
-
-.page {
-  display: none;
-  animation: appear .25s ease;
-}
-
-.page.active {
-  display: block;
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.hero {
-  padding: 45px;
-  border: 1px solid #49366f;
-  border-radius: 24px;
-  background:
-    radial-gradient(circle at 80% 20%, #7041ad66, transparent 35%),
-    linear-gradient(120deg, #211832, #12121e);
-  margin-bottom: 28px;
-}
-
-.hero-label {
-  color: #c5aaff;
-  text-transform: uppercase;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  margin-bottom: 15px;
-}
-
-.hero h1 {
-  font-size: clamp(32px, 5vw, 56px);
-  font-weight: 900;
-  letter-spacing: -2px;
-  margin-bottom: 14px;
-}
-
-.hero p {
-  color: #c0b8d4;
-  max-width: 600px;
-  line-height: 1.7;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin-bottom: 30px;
-}
-
-.stat {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 20px;
-}
-
-.stat small {
-  color: var(--muted);
-  display: block;
-  margin-bottom: 10px;
-}
-
-.stat strong {
-  font-size: 27px;
-}
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin: 30px 0 20px;
-}
-
-.section-heading h2 {
-  font-size: 25px;
-  font-weight: 800;
-}
-
-.section-heading p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 6px;
-}
-
-.toolbar {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
-}
-
-.search {
-  flex: 1;
-  min-width: 220px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  color: white;
-  padding: 14px 16px;
-  border-radius: 12px;
-  outline: none;
-}
-
-.search:focus,
-input:focus,
-select:focus {
-  border-color: var(--purple);
-}
-
-.select {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  color: white;
-  border-radius: 12px;
-  padding: 12px 15px;
-  outline: none;
-}
-
-.filters {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 22px;
-}
-
-.filter-btn {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  color: var(--muted);
-  border-radius: 10px;
-  padding: 9px 14px;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.filter-btn.active {
-  background: #34244f;
-  border-color: var(--purple);
-  color: white;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 17px;
-}
-
-.item-card {
-  overflow: hidden;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 17px;
-  transition: .2s;
-}
-
-.item-card:hover {
-  transform: translateY(-5px);
-  border-color: #8060c9;
-  box-shadow: 0 12px 35px #0005;
-}
-
-.item-image {
-  height: 165px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 72px;
-  background:
-    radial-gradient(circle at center, var(--glow), transparent 65%),
-    #191927;
-}
-
-.item-info {
-  padding: 15px;
-}
-
-.item-category {
-  color: var(--purple);
-  text-transform: uppercase;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 1px;
-}
-
-.item-info h3 {
-  margin: 8px 0;
-  font-size: 16px;
-}
-
-.item-description {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.5;
-  min-height: 36px;
-}
-
-.item-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 15px;
-  gap: 8px;
-}
-
-.price {
-  color: var(--green);
-  font-weight: 800;
-  font-size: 15px;
-}
-
-.add-btn {
-  background: var(--purple2);
-  color: white;
-  border: 0;
-  border-radius: 9px;
-  padding: 9px 12px;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.add-btn:hover {
-  background: #9568ff;
-}
-
-.remove-btn {
-  background: #48202d;
-  color: #ff9aaa;
-}
-
-.empty {
-  padding: 55px 20px;
-  text-align: center;
-  background: var(--panel);
-  border: 1px dashed var(--border);
-  border-radius: 17px;
-  color: var(--muted);
-  grid-column: 1 / -1;
-}
-
-.empty div {
-  font-size: 45px;
-  margin-bottom: 12px;
-}
-
-.collection-layout {
-  display: grid;
-  grid-template-columns: 1fr 300px;
-  gap: 20px;
-  align-items: start;
-}
-
-.side-panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 17px;
-  padding: 22px;
-}
-
-.side-panel h3 {
-  margin-bottom: 20px;
-}
-
-.field {
-  margin-bottom: 18px;
-}
-
-.field label {
-  display: block;
-  color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 8px;
-}
-
-.field input,
-.field select {
-  width: 100%;
-  background: #090910;
-  color: white;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px;
-  outline: none;
-}
-
-.primary-btn {
-  width: 100%;
-  padding: 13px;
-  border: 0;
-  background: var(--purple2);
-  color: white;
-  border-radius: 11px;
-  font-weight: 800;
-}
-
-.primary-btn:hover {
-  background: #9568ff;
-}
-
-.progress {
-  height: 9px;
-  background: #282438;
-  border-radius: 20px;
-  overflow: hidden;
-  margin: 12px 0;
-}
-
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #7545df, #c19cff);
-  transition: .3s;
-}
-
-.budget-text {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.pick-box {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 25px;
-  margin-bottom: 20px;
-}
-
-.pick-box h3 {
-  margin-bottom: 12px;
-}
-
-.pick-box p {
-  color: var(--muted);
-  line-height: 1.6;
-  font-size: 13px;
-  margin-bottom: 17px;
-}
-
-.pick-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.pick-controls select,
-.pick-controls input {
-  flex: 1;
-  min-width: 180px;
-  padding: 13px;
-  border-radius: 10px;
-  background: #090910;
-  border: 1px solid var(--border);
-  color: white;
-}
-
-.pick-controls button {
-  padding: 13px 20px;
-  border: 0;
-  border-radius: 10px;
-  color: white;
-  background: var(--purple2);
-  font-weight: 800;
-}
-
-.result-box {
-  min-height: 150px;
-  padding: 22px;
-  background: #171323;
-  border: 1px solid #49366f;
-  border-radius: 16px;
-}
-
-.result-box h3 {
-  margin-bottom: 12px;
-}
-
-.result-box p {
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-footer {
-  text-align: center;
-  color: #716c83;
-  border-top: 1px solid var(--border);
-  padding: 25px;
-  font-size: 12px;
-}
-
-@media(max-width: 950px) {
-  .grid { grid-template-columns: repeat(3, 1fr); }
-  .stats { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media(max-width: 700px) {
-  .header-inner {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  nav { width: 100%; }
-  .nav-btn { flex: 1; padding: 10px 7px; font-size: 12px; }
-  .grid { grid-template-columns: repeat(2, 1fr); }
-  .collection-layout { grid-template-columns: 1fr; }
-  .hero { padding: 27px; }
-  main { padding: 24px 14px 55px; }
-}
-
-@media(max-width: 420px) {
-  .grid { grid-template-columns: 1fr; }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --bg:#090b12;--panel:#121722;--panel2:#1a2230;
+ --border:#293449;--accent:#e5a43b;--text:#f1f3f8;
+ --muted:#8995a8;--green:#5cdb9b;--red:#ff647c;
+}
+body{
+ background:radial-gradient(ellipse at 50% -20%,#293b50,transparent 55%),var(--bg);
+ color:var(--text);font-family:Arial,sans-serif;min-height:100vh
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+ position:sticky;top:0;z-index:10;background:#090b12eF;
+ border-bottom:1px solid var(--border);backdrop-filter:blur(15px)
+}
+.header{
+ max-width:1250px;margin:auto;padding:18px 24px;
+ display:flex;align-items:center;justify-content:space-between;gap:20px
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav{
+ border:1px solid transparent;background:transparent;color:var(--muted);
+ padding:11px 17px;border-radius:9px;font-weight:bold
+}
+.nav:hover,.nav.active{background:#302719;color:white;border-color:#87602a}
+main{max-width:1250px;margin:auto;padding:30px 22px 70px}
+.page{display:none}
+.page.active{display:block;animation:fade .2s}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.hero{
+ border:1px solid #614a2c;border-radius:20px;padding:42px;
+ background:radial-gradient(circle at 80% 20%,#8c602e55,transparent 40%),#171b24;
+ margin-bottom:25px
+}
+.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:bold}
+.hero h1{font-size:clamp(32px,5vw,55px);margin:15px 0}
+.hero p{color:#b5bdca;line-height:1.7;max-width:600px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:30px}
+.stat,.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:19px}
+.stat small{display:block;color:var(--muted);margin-bottom:10px}
+.stat strong{font-size:25px}
+.heading{display:flex;justify-content:space-between;align-items:center;margin:28px 0 18px}
+.heading h2{font-size:24px}
+.heading p{font-size:13px;color:var(--muted);margin-top:6px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.search,.select,.field input{
+ background:var(--panel);border:1px solid var(--border);color:white;
+ border-radius:10px;padding:13px 14px;outline:none
+}
+.search{flex:1;min-width:200px}
+.search:focus,.select:focus,.field input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filter{
+ padding:9px 14px;border-radius:8px;border:1px solid var(--border);
+ background:var(--panel);color:var(--muted);font-size:12px;font-weight:bold
+}
+.filter.active{background:#44341f;color:white;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:14px;overflow:hidden;transition:.2s
+}
+.card:hover{transform:translateY(-4px);border-color:#a77a3b}
+.art{
+ height:150px;display:flex;align-items:center;justify-content:center;
+ font-size:58px;background:radial-gradient(circle,#5a472c,#171d28 65%)
+}
+.card-body{padding:14px}
+.tag{font-size:10px;color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.card h3{font-size:16px;margin:9px 0}
+.desc{font-size:12px;color:var(--muted);line-height:1.5;min-height:35px}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+.price{font-weight:bold;color:var(--green)}
+.action{
+ border:0;background:#9b692b;color:white;padding:9px 11px;
+ border-radius:8px;font-size:12px;font-weight:bold
+}
+.action:hover{background:#c58b3d}
+.remove{background:#492431;color:#ff9baa}
+.empty{
+ grid-column:1/-1;padding:50px;text-align:center;color:var(--muted);
+ background:var(--panel);border:1px dashed var(--border);border-radius:14px
+}
+.layout{display:grid;grid-template-columns:1fr 280px;gap:18px;align-items:start}
+.field{margin:16px 0}
+.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}
+.field input{width:100%}
+.full{width:100%;padding:13px;border:0;border-radius:9px;background:#9b692b;color:white;font-weight:bold}
+.progress{height:8px;background:#293244;border-radius:20px;margin:13px 0;overflow:hidden}
+.progress div{height:100%;background:var(--accent);width:0;transition:.2s}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+.pickbox{padding:22px;background:var(--panel);border:1px solid var(--border);border-radius:14px;margin-bottom:18px}
+.pickbox p{color:var(--muted);font-size:13px;line-height:1.6;margin:10px 0 17px}
+.pickcontrols{display:flex;gap:10px;flex-wrap:wrap}
+.pickcontrols>*{flex:1;min-width:160px}
+.result{padding:22px;background:#171e2a;border:1px solid var(--border);border-radius:14px;min-height:120px}
+.viewer{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:20px;margin-top:20px}
+.viewer-stage{
+ height:260px;display:flex;align-items:center;justify-content:center;
+ perspective:800px;overflow:hidden;background:radial-gradient(circle,#37445b,#111722 70%);
+ border-radius:12px
+}
+.object3d{
+ width:125px;height:125px;border-radius:25px;
+ background:linear-gradient(135deg,#e5a43b,#70451e 45%,#f5d18b);
+ box-shadow:0 0 45px #e5a43b66,inset -15px -15px 25px #0007;
+ transform-style:preserve-3d;transition:transform .05s linear;
+ position:relative
+}
+.object3d:before,.object3d:after{
+ content:"";position:absolute;inset:13px;border:2px solid #fff7;
+ border-radius:18px;transform:translateZ(12px)
+}
+.object3d:after{inset:30px;border-radius:50%;border-color:#382719}
+.viewer-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.viewer-controls button{padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:var(--panel2);color:white}
+footer{text-align:center;padding:25px;color:#687386;border-top:1px solid var(--border);font-size:12px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){
+ .header{align-items:flex-start;flex-direction:column}
+ nav{width:100%}.nav{flex:1;padding:10px 5px;font-size:12px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .layout{grid-template-columns:1fr}.hero{padding:25px}
+}
+@media(max-width:430px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="header-inner">
-    <div class="logo">Loot<span>Hub</span></div>
-
-    <nav>
-      <button class="nav-btn active" data-page="catalog">Каталог</button>
-      <button class="nav-btn" data-page="collection">Коллекция</button>
-      <button class="nav-btn" data-page="pick">Подбор</button>
-    </nav>
-  </div>
+ <div class="header">
+  <div class="logo">CS2 <span>HUB</span></div>
+  <nav>
+   <button class="nav active" data-page="catalog">Каталог</button>
+   <button class="nav" data-page="collection">Коллекция</button>
+   <button class="nav" data-page="pick">Подбор</button>
+  </nav>
+ </div>
 </header>
 
 <main>
-
-<!-- КАТАЛОГ -->
 <section class="page active" id="catalog">
+ <div class="hero">
+  <div class="eyebrow">COUNTER-STRIKE COMMUNITY HUB</div>
+  <h1>Твоя игровая<br>библиотека</h1>
+  <p>Собирай коллекцию игровых карт, памятных предметов и тематических объектов. Ищи, сортируй и настраивай собственную библиотеку.</p>
+ </div>
 
-  <div class="hero">
-    <div class="hero-label">ТВОЯ ЛИЧНАЯ БИБЛИОТЕКА</div>
-    <h1>Собери свою<br>идеальную коллекцию.</h1>
-    <p>
-      Добавляй предметы, отслеживай свою коллекцию,
-      планируй бюджет и находи интересные сочетания.
-    </p>
+ <div class="stats">
+  <div class="stat"><small>Всего объектов</small><strong id="total">0</strong></div>
+  <div class="stat"><small>В коллекции</small><strong id="owned">0</strong></div>
+  <div class="stat"><small>Стоимость</small><strong id="value">0 ₽</strong></div>
+  <div class="stat"><small>Категории</small><strong id="categories">0</strong></div>
+ </div>
+
+ <div class="heading"><div><h2>Каталог</h2><p>Поиск и сортировка коллекционных объектов</p></div></div>
+ <div class="toolbar">
+  <input class="search" id="search" placeholder="Поиск..." oninput="renderCatalog()">
+  <select class="select" id="sort" onchange="renderCatalog()">
+   <option value="default">По умолчанию</option>
+   <option value="cheap">Сначала дешевле</option>
+   <option value="expensive">Сначала дороже</option>
+   <option value="name">По названию</option>
+  </select>
+ </div>
+ <div class="filters" id="filters"></div>
+ <div class="grid" id="catalogGrid"></div>
+
+ <div class="viewer">
+  <h2>3D-просмотр</h2>
+  <p class="note" style="margin:8px 0 15px">Зажми левую кнопку мыши и двигай курсор, чтобы вращать объект.</p>
+  <div class="viewer-stage" id="stage">
+   <div class="object3d" id="object3d"></div>
   </div>
-
-  <div class="stats">
-    <div class="stat">
-      <small>Предметов в каталоге</small>
-      <strong id="catalogCount">0</strong>
-    </div>
-    <div class="stat">
-      <small>В моей коллекции</small>
-      <strong id="collectionCount">0</strong>
-    </div>
-    <div class="stat">
-      <small>Стоимость коллекции</small>
-      <strong id="collectionValue">0 ₽</strong>
-    </div>
-    <div class="stat">
-      <small>Категорий</small>
-      <strong id="categoryCount">0</strong>
-    </div>
+  <div class="viewer-controls">
+   <button onclick="reset3D()">Сбросить вращение</button>
+   <button onclick="zoom3D(1.15)">Приблизить</button>
+   <button onclick="zoom3D(.87)">Отдалить</button>
   </div>
-
-  <div class="section-heading">
-    <div>
-      <h2>Каталог предметов</h2>
-      <p>Найди интересные предметы для своей коллекции.</p>
-    </div>
-  </div>
-
-  <div class="toolbar">
-    <input
-      class="search"
-      id="searchInput"
-      placeholder="Поиск по названию..."
-      oninput="renderCatalog()"
-    >
-
-    <select class="select" id="sortSelect" onchange="renderCatalog()">
-      <option value="default">По умолчанию</option>
-      <option value="cheap">Сначала дешевле</option>
-      <option value="expensive">Сначала дороже</option>
-      <option value="name">По названию</option>
-    </select>
-  </div>
-
-  <div class="filters" id="filters"></div>
-
-  <div class="grid" id="catalogGrid"></div>
+ </div>
 </section>
 
-<!-- КОЛЛЕКЦИЯ -->
 <section class="page" id="collection">
-
-  <div class="section-heading">
-    <div>
-      <h2>Моя коллекция</h2>
-      <p>Здесь находятся предметы, которые ты добавил.</p>
-    </div>
-  </div>
-
-  <div class="collection-layout">
-    <div class="grid" id="collectionGrid"></div>
-
-    <aside class="side-panel">
-      <h3>Мой бюджет</h3>
-
-      <div class="field">
-        <label>Общий бюджет, ₽</label>
-        <input id="budgetInput" type="number" min="0" placeholder="Например, 5000">
-      </div>
-
-      <button class="primary-btn" onclick="saveBudget()">
-        Сохранить бюджет
-      </button>
-
-      <div style="margin-top:25px">
-        <div style="display:flex;justify-content:space-between;gap:10px">
-          <strong>Использовано</strong>
-          <strong id="budgetPercent">0%</strong>
-        </div>
-
-        <div class="progress">
-          <div class="progress-fill" id="budgetBar"></div>
-        </div>
-
-        <p class="budget-text" id="budgetInfo">
-          Укажи бюджет, чтобы увидеть статистику.
-        </p>
-      </div>
-
-      <div style="border-top:1px solid var(--border);margin-top:22px;padding-top:20px">
-        <p class="budget-text">
-          Твои данные сохраняются в локальном хранилище браузера.
-          Они останутся после перезагрузки страницы на этом устройстве.
-        </p>
-      </div>
-    </aside>
-  </div>
+ <div class="heading"><div><h2>Моя коллекция</h2><p>Твои сохранённые объекты</p></div></div>
+ <div class="layout">
+  <div class="grid" id="collectionGrid"></div>
+  <aside class="panel">
+   <h3>Бюджет</h3>
+   <div class="field">
+    <label>Лимит в рублях</label>
+    <input type="number" id="budget" min="0" placeholder="Например, 5000">
+   </div>
+   <button class="full" onclick="saveBudget()">Сохранить</button>
+   <div style="margin-top:25px">
+    <div style="display:flex;justify-content:space-between"><b>Использовано</b><b id="percent">0%</b></div>
+    <div class="progress"><div id="bar"></div></div>
+    <p class="note" id="budgetInfo">Укажи бюджет.</p>
+   </div>
+  </aside>
+ </div>
 </section>
 
-<!-- ПОДБОР -->
 <section class="page" id="pick">
+ <div class="heading"><div><h2>Подбор</h2><p>Настрой параметры своей библиотеки</p></div></div>
 
-  <div class="section-heading">
-    <div>
-      <h2>Подбор коллекции</h2>
-      <p>Настрой параметры и получи подходящие варианты.</p>
-    </div>
+ <div class="pickbox">
+  <h3>Подобрать объекты</h3>
+  <p>Выбери категорию и максимальную стоимость.</p>
+  <div class="pickcontrols">
+   <select class="select" id="pickCategory"></select>
+   <input class="search" id="pickMax" type="number" placeholder="Максимальная стоимость">
+   <button class="action" onclick="makePick()">Подобрать</button>
   </div>
+ </div>
 
-  <div class="pick-box">
-    <h3>Режим 1 — собрать подборку</h3>
-    <p>
-      Выбери категорию и максимальную стоимость.
-      Система предложит несколько подходящих предметов.
-    </p>
-
-    <div class="pick-controls">
-      <select id="pickCategory">
-        <option value="Все">Все категории</option>
-      </select>
-
-      <input
-        type="number"
-        id="pickBudget"
-        placeholder="Максимальная стоимость, ₽"
-        min="0"
-      >
-
-      <button onclick="makeCollection()">Подобрать</button>
-    </div>
+ <div class="pickbox">
+  <h3>Найти похожие</h3>
+  <p>Выбери объект из своей коллекции и найди другие объекты той же категории.</p>
+  <div class="pickcontrols">
+   <select class="select" id="baseItem"></select>
+   <button class="action" onclick="findSimilar()">Найти</button>
   </div>
+ </div>
 
-  <div class="pick-box">
-    <h3>Режим 2 — подобрать дополнения</h3>
-    <p>
-      Выбери предмет из своей коллекции.
-      Система предложит другие предметы той же категории.
-    </p>
-
-    <div class="pick-controls">
-      <select id="baseItem">
-        <option value="">Выбери предмет</option>
-      </select>
-
-      <button onclick="findMatches()">Найти дополнения</button>
-    </div>
-  </div>
-
-  <div class="result-box" id="pickResult">
-    <h3>Результат появится здесь</h3>
-    <p>Выбери один из режимов выше.</p>
-  </div>
-
+ <div class="result" id="result">
+  <h3>Результат</h3>
+  <p class="note" style="margin-top:10px">Здесь появятся подобранные объекты.</p>
+ </div>
 </section>
-
 </main>
 
-<footer>
-  LootHub — твоя личная коллекция · Данные хранятся в браузере
-</footer>
+<footer>CS2 HUB · Фанатский проект · Неофициальный сайт</footer>
 
 <script>
-
-// ------------------------------------
-// ДАННЫЕ КАТАЛОГА
-// ------------------------------------
-
-const items = [
-  {
-    id: 1,
-    name: "Кристалл Аметист",
-    category: "Кристаллы",
-    rarity: "Редкий",
-    price: 250,
-    icon: "💎",
-    glow: "#7745ff",
-    description: "Фиолетовый декоративный кристалл."
-  },
-  {
-    id: 2,
-    name: "Золотой значок",
-    category: "Значки",
-    rarity: "Эпический",
-    price: 450,
-    icon: "🏅",
-    glow: "#b68a2d",
-    description: "Коллекционный металлический значок."
-  },
-  {
-    id: 3,
-    name: "Лунный камень",
-    category: "Кристаллы",
-    rarity: "Обычный",
-    price: 100,
-    icon: "🌙",
-    glow: "#6477aa",
-    description: "Небольшой камень с лунным оттенком."
-  },
-  {
-    id: 4,
-    name: "Старинная монета",
-    category: "Артефакты",
-    rarity: "Редкий",
-    price: 320,
-    icon: "🪙",
-    glow: "#b48c47",
-    description: "Декоративная памятная монета."
-  },
-  {
-    id: 5,
-    name: "Сияющий цветок",
-    category: "Украшения",
-    rarity: "Эпический",
-    price: 600,
-    icon: "🌸",
-    glow: "#d65d9e",
-    description: "Яркий декоративный цветок."
-  },
-  {
-    id: 6,
-    name: "Сапфировая сфера",
-    category: "Кристаллы",
-    rarity: "Легендарный",
-    price: 900,
-    icon: "🔮",
-    glow: "#3869df",
-    description: "Синяя коллекционная сфера."
-  },
-  {
-    id: 7,
-    name: "Миниатюрная корона",
-    category: "Украшения",
-    rarity: "Редкий",
-    price: 380,
-    icon: "👑",
-    glow: "#bd8b39",
-    description: "Декоративная миниатюрная корона."
-  },
-  {
-    id: 8,
-    name: "Звёздный жетон",
-    category: "Значки",
-    rarity: "Обычный",
-    price: 80,
-    icon: "⭐",
-    glow: "#b5a64d",
-    description: "Небольшой памятный жетон."
-  },
-  {
-    id: 9,
-    name: "Древний свиток",
-    category: "Артефакты",
-    rarity: "Легендарный",
-    price: 1200,
-    icon: "📜",
-    glow: "#9b7547",
-    description: "Декоративный старинный свиток."
-  },
-  {
-    id: 10,
-    name: "Жемчужина",
-    category: "Украшения",
-    rarity: "Редкий",
-    price: 290,
-    icon: "🫧",
-    glow: "#72a8c9",
-    description: "Светлая коллекционная жемчужина."
-  },
-  {
-    id: 11,
-    name: "Изумруд",
-    category: "Кристаллы",
-    rarity: "Эпический",
-    price: 700,
-    icon: "🟢",
-    glow: "#32b77d",
-    description: "Зелёный декоративный кристалл."
-  },
-  {
-    id: 12,
-    name: "Памятная медаль",
-    category: "Значки",
-    rarity: "Легендарный",
-    price: 1500,
-    icon: "🏆",
-    glow: "#d2a13e",
-    description: "Особенная памятная награда."
-  }
+const data=[
+ {id:1,name:"Mirage",cat:"Карты",rarity:"Популярная",price:0,icon:"🏙️",desc:"Городская карта с открытыми пространствами."},
+ {id:2,name:"Dust II",cat:"Карты",rarity:"Классическая",price:0,icon:"🏜️",desc:"Одна из самых известных карт серии."},
+ {id:3,name:"Inferno",cat:"Карты",rarity:"Популярная",price:0,icon:"🏘️",desc:"Узкие улицы и средиземноморская атмосфера."},
+ {id:4,name:"Nuke",cat:"Карты",rarity:"Классическая",price:0,icon:"🏭",desc:"Промышленный комплекс."},
+ {id:5,name:"Ancient",cat:"Карты",rarity:"Популярная",price:0,icon:"🗿",desc:"Руины древнего города."},
+ {id:6,name:"Anubis",cat:"Карты",rarity:"Популярная",price:0,icon:"🏛️",desc:"Архитектура древнего Египта."},
+ {id:7,name:"Overpass",cat:"Карты",rarity:"Классическая",price:0,icon:"🌉",desc:"Городская карта с мостом."},
+ {id:8,name:"Vertigo",cat:"Карты",rarity:"Классическая",price:0,icon:"🏢",desc:"Высотная строительная площадка."},
+ {id:9,name:"Office",cat:"Карты",rarity:"Классическая",price:0,icon:"🏢",desc:"Офисное здание."},
+ {id:10,name:"Train",cat:"Карты",rarity:"Классическая",price:0,icon:"🚆",desc:"Железнодорожная станция."},
+ {id:11,name:"Premier",cat:"Режимы",rarity:"Соревновательный",price:0,icon:"🏆",desc:"Соревновательный игровой режим."},
+ {id:12,name:"Competitive",cat:"Режимы",rarity:"Соревновательный",price:0,icon:"🎯",desc:"Классический соревновательный режим."},
+ {id:13,name:"Wingman",cat:"Режимы",rarity:"Командный",price:0,icon:"🤝",desc:"Формат игры два на два."},
+ {id:14,name:"Deathmatch",cat:"Режимы",rarity:"Быстрый",price:0,icon:"⚡",desc:"Быстрый игровой режим."},
+ {id:15,name:"Arms Race",cat:"Режимы",rarity:"Быстрый",price:0,icon:"🎮",desc:"Аркадный игровой режим."},
+ {id:16,name:"CS2 Major",cat:"События",rarity:"Турнир",price:0,icon:"🏅",desc:"Тематическая запись о турнире."},
+ {id:17,name:"Медаль за службу",cat:"Награды",rarity:"Памятная",price:0,icon:"🎖️",desc:"Памятная награда профиля."},
+ {id:18,name:"Памятный жетон",cat:"Награды",rarity:"Памятная",price:0,icon:"🪙",desc:"Коллекционный жетон."},
+ {id:19,name:"Значок участника",cat:"Награды",rarity:"Редкая",price:0,icon:"📛",desc:"Тематический значок."},
+ {id:20,name:"Турнирная эмблема",cat:"Награды",rarity:"Эпическая",price:0,icon:"🏆",desc:"Эмблема игрового события."}
 ];
 
-// ------------------------------------
-// СОСТОЯНИЕ И СОХРАНЕНИЕ
-// ------------------------------------
+let owned=JSON.parse(localStorage.getItem("cshub_owned")||"[]");
+let budget=Number(localStorage.getItem("cshub_budget")||0);
+let active="Все";
 
-let collection = JSON.parse(
-  localStorage.getItem("loothub_collection") || "[]"
-);
-
-let budget = Number(
-  localStorage.getItem("loothub_budget") || 0
-);
-
-let activeFilter = "Все";
-
-function saveData() {
-  localStorage.setItem(
-    "loothub_collection",
-    JSON.stringify(collection)
-  );
-
-  localStorage.setItem(
-    "loothub_budget",
-    String(budget)
-  );
+function save(){
+ localStorage.setItem("cshub_owned",JSON.stringify(owned));
+ localStorage.setItem("cshub_budget",String(budget));
 }
 
-// ------------------------------------
-// НАВИГАЦИЯ
-// ------------------------------------
+function categories(){
+ return ["Все",...new Set(data.map(x=>x.cat))];
+}
 
-document.querySelectorAll(".nav-btn").forEach(button => {
-  button.addEventListener("click", () => {
-    const page = button.dataset.page;
+function initFilters(){
+ document.getElementById("filters").innerHTML=categories().map(c=>
+ `<button class="filter ${active===c?"active":""}" onclick="setFilter('${c}')">${c}</button>`
+ ).join("");
+ document.getElementById("pickCategory").innerHTML=categories().map(c=>
+ `<option value="${c}">${c}</option>`
+ ).join("");
+}
 
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.classList.remove("active");
-    });
+function setFilter(c){active=c;initFilters();renderCatalog()}
 
-    document.querySelectorAll(".page").forEach(section => {
-      section.classList.remove("active");
-    });
+function card(x,remove=false){
+ return `<article class="card">
+  <div class="art">${x.icon}</div>
+  <div class="card-body">
+   <div class="tag">${x.cat} · ${x.rarity}</div>
+   <h3>${x.name}</h3>
+   <p class="desc">${x.desc}</p>
+   <div class="card-bottom">
+    <span class="price">${x.price===0?"Бесплатно":x.price+" ₽"}</span>
+    <button class="action ${remove?"remove":""}" onclick="${remove?"removeItem":"addItem"}(${x.id})">${remove?"Убрать":"Добавить"}</button>
+   </div>
+  </div>
+ </article>`;
+}
 
-    button.classList.add("active");
-    document.getElementById(page).classList.add("active");
+function renderCatalog(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const sort=document.getElementById("sort").value;
+ let list=data.filter(x=>
+  (active==="Все"||x.cat===active)&&
+  (x.name.toLowerCase().includes(q)||x.cat.toLowerCase().includes(q))
+ );
+ if(sort==="cheap")list.sort((a,b)=>a.price-b.price);
+ if(sort==="expensive")list.sort((a,b)=>b.price-a.price);
+ if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"ru"));
+ document.getElementById("catalogGrid").innerHTML=list.length?
+  list.map(x=>card(x)).join(""):`<div class="empty">Ничего не найдено.</div>`;
+}
 
-    updateEverything();
-  });
+function addItem(id){
+ if(owned.includes(id)){alert("Уже добавлено!");return}
+ owned.push(id);save();update();
+}
+function removeItem(id){
+ owned=owned.filter(x=>x!==id);save();update();
+}
+
+function renderCollection(){
+ const list=data.filter(x=>owned.includes(x.id));
+ document.getElementById("collectionGrid").innerHTML=list.length?
+  list.map(x=>card(x,true)).join(""):`<div class="empty">Коллекция пока пуста. Добавь объекты из каталога.</div>`;
+}
+
+function saveBudget(){
+ const n=Number(document.getElementById("budget").value);
+ if(!Number.isFinite(n)||n<0){alert("Укажи корректное значение.");return}
+ budget=n;save();updateBudget();
+}
+
+function updateBudget(){
+ const total=data.filter(x=>owned.includes(x.id)).reduce((s,x)=>s+x.price,0);
+ const p=budget?Math.min(100,Math.round(total/budget*100)):0;
+ document.getElementById("budget").value=budget||"";
+ document.getElementById("percent").textContent=p+"%";
+ document.getElementById("bar").style.width=p+"%";
+ document.getElementById("budgetInfo").textContent=
+ budget?`Стоимость объектов: ${total} ₽. Остаток: ${budget-total} ₽.`:"Укажи бюджет для статистики.";
+}
+
+function makePick(){
+ const cat=document.getElementById("pickCategory").value;
+ const max=Number(document.getElementById("pickMax").value);
+ if(!Number.isFinite(max)||max<0){alert("Укажи максимальную стоимость.");return}
+ const list=data.filter(x=>(cat==="Все"||x.cat===cat)&&x.price<=max);
+ showResults("Подходящие объекты",list);
+}
+
+function updateBase(){
+ const list=data.filter(x=>owned.includes(x.id));
+ document.getElementById("baseItem").innerHTML=list.length?
+  list.map(x=>`<option value="${x.id}">${x.name}</option>`).join(""):
+  `<option value="">Коллекция пуста</option>`;
+}
+
+function findSimilar(){
+ const id=Number(document.getElementById("baseItem").value);
+ const base=data.find(x=>x.id===id);
+ if(!base){alert("Сначала добавь объект в коллекцию.");return}
+ const list=data.filter(x=>x.cat===base.cat&&x.id!==id);
+ showResults("Похожие объекты: "+base.name,list);
+}
+
+function showResults(title,list){
+ document.getElementById("result").innerHTML=
+ `<h3>${title}</h3><p class="note" style="margin:8px 0 15px">Найдено: ${list.length}</p>
+ <div class="grid">${list.length?list.map(x=>card(x)).join(""):'<div class="empty">Нет результатов.</div>'}</div>`;
+}
+
+function updateStats(){
+ document.getElementById("total").textContent=data.length;
+ document.getElementById("owned").textContent=owned.length;
+ document.getElementById("value").textContent="0 ₽";
+ document.getElementById("categories").textContent=new Set(data.map(x=>x.cat)).size;
+}
+
+function update(){
+ renderCatalog();renderCollection();updateStats();updateBudget();updateBase();
+}
+
+document.querySelectorAll(".nav").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".nav").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById(btn.dataset.page).classList.add("active");
+  update();
+ });
 });
 
-// ------------------------------------
-// ФИЛЬТРЫ
-// ------------------------------------
+// ВРАЩЕНИЕ 3D-ОБЪЕКТА
+let rotX=-20,rotY=25,zoom=1,dragging=false,lastX=0,lastY=0;
+const stage=document.getElementById("stage");
+const obj=document.getElementById("object3d");
 
-function createFilters() {
-  const categories = [
-    "Все",
-    ...new Set(items.map(item => item.category))
-  ];
-
-  document.getElementById("filters").innerHTML =
-    categories.map(category => `
-      <button
-        class="filter-btn ${activeFilter === category ? "active" : ""}"
-        onclick="setFilter('${category}')"
-      >
-        ${category}
-      </button>
-    `).join("");
-
-  document.getElementById("pickCategory").innerHTML =
-    categories.map(category => `
-      <option value="${category}">${category}</option>
-    `).join("");
+function draw3D(){
+ obj.style.transform=`rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${zoom})`;
 }
-
-function setFilter(category) {
-  activeFilter = category;
-  createFilters();
-  renderCatalog();
-}
-
-// ------------------------------------
-// КАРТОЧКА ПРЕДМЕТА
-// ------------------------------------
-
-function createCard(item, inCollection = false) {
-  return `
-    <article class="item-card">
-      <div
-        class="item-image"
-        style="--glow:${item.glow}"
-      >
-        ${item.icon}
-      </div>
-
-      <div class="item-info">
-        <div class="item-category">
-          ${item.category} · ${item.rarity}
-        </div>
-
-        <h3>${item.name}</h3>
-
-        <p class="item-description">
-          ${item.description}
-        </p>
-
-        <div class="item-bottom">
-          <span class="price">${item.price} ₽</span>
-
-          <button
-            class="add-btn ${inCollection ? "remove-btn" : ""}"
-            onclick="${inCollection
-              ? `removeItem(${item.id})`
-              : `addItem(${item.id})`}"
-          >
-            ${inCollection ? "Убрать" : "Добавить"}
-          </button>
-        </div>
-      </div>
-    </article>
-  `;
-}
-
-// ------------------------------------
-// ОТОБРАЖЕНИЕ КАТАЛОГА
-// ------------------------------------
-
-function renderCatalog() {
-  const search = document
-    .getElementById("searchInput")
-    .value.toLowerCase()
-    .trim();
-
-  const sort = document.getElementById("sortSelect").value;
-
-  let filtered = items.filter(item => {
-    const matchesSearch =
-      item.name.toLowerCase().includes(search) ||
-      item.category.toLowerCase().includes(search);
-
-    const matchesCategory =
-      activeFilter === "Все" ||
-      item.category === activeFilter;
-
-    return matchesSearch && matchesCategory;
-  });
-
-  if (sort === "cheap") {
-    filtered.sort((a, b) => a.price - b.price);
-  }
-
-  if (sort === "expensive") {
-    filtered.sort((a, b) => b.price - a.price);
-  }
-
-  if (sort === "name") {
-    filtered.sort((a, b) => a.name.localeCompare(b.name));
-  }
-
-  const grid = document.getElementById("catalogGrid");
-
-  grid.innerHTML = filtered.length
-    ? filtered.map(item => createCard(item)).join("")
-    : `<div class="empty">
-        <div>🔎</div>
-        Ничего не найдено. Попробуй изменить запрос.
-       </div>`;
-}
-
-// ------------------------------------
-// ДОБАВЛЕНИЕ И УДАЛЕНИЕ
-// ------------------------------------
-
-function addItem(id) {
-  if (collection.includes(id)) {
-    alert("Этот предмет уже есть в коллекции!");
-    return;
-  }
-
-  collection.push(id);
-  saveData();
-  updateEverything();
-}
-
-function removeItem(id) {
-  collection = collection.filter(itemId => itemId !== id);
-  saveData();
-  updateEverything();
-}
-
-// ------------------------------------
-// КОЛЛЕКЦИЯ
-// ------------------------------------
-
-function renderCollection() {
-  const selected = items.filter(item =>
-    collection.includes(item.id)
-  );
-
-  const grid = document.getElementById("collectionGrid");
-
-  grid.innerHTML = selected.length
-    ? selected.map(item => createCard(item, true)).join("")
-    : `<div class="empty">
-        <div>📦</div>
-        Коллекция пока пустая.
-        <br><br>
-        Перейди в каталог и добавь первый предмет!
-       </div>`;
-}
-
-// ------------------------------------
-// БЮДЖЕТ
-// ------------------------------------
-
-function saveBudget() {
-  const value = Number(
-    document.getElementById("budgetInput").value
-  );
-
-  if (!Number.isFinite(value) || value < 0) {
-    alert("Введи корректный бюджет.");
-    return;
-  }
-
-  budget = value;
-  saveData();
-  updateBudget();
-}
-
-function updateBudget() {
-  const total = items
-    .filter(item => collection.includes(item.id))
-    .reduce((sum, item) => sum + item.price, 0);
-
-  const percent = budget > 0
-    ? Math.min(100, Math.round(total / budget * 100))
-    : 0;
-
-  document.getElementById("budgetInput").value = budget || "";
-
-  document.getElementById("budgetPercent").textContent =
-    percent + "%";
-
-  document.getElementById("budgetBar").style.width =
-    percent + "%";
-
-  const info = document.getElementById("budgetInfo");
-
-  if (budget <= 0) {
-    info.textContent = "Укажи бюджет, чтобы увидеть статистику.";
-  } else {
-    info.textContent =
-      `В коллекции на ${total} ₽. ` +
-      `Остаток бюджета: ${budget - total} ₽.`;
-  }
-}
-
-// ------------------------------------
-// РЕЖИМ ПОДБОРА 1
-// ------------------------------------
-
-function makeCollection() {
-  const category =
-    document.getElementById("pickCategory").value;
-
-  const maxPrice = Number(
-    document.getElementById("pickBudget").value
-  );
-
-  if (!Number.isFinite(maxPrice) || maxPrice <= 0) {
-    alert("Введи максимальную стоимость.");
-    return;
-  }
-
-  const result = items.filter(item => {
-    const categoryMatch =
-      category === "Все" || item.category === category;
-
-    return categoryMatch &&
-      item.price <= maxPrice;
-  });
-
-  const resultBox = document.getElementById("pickResult");
-
-  if (!result.length) {
-    resultBox.innerHTML = `
-      <h3>Подходящих предметов нет</h3>
-      <p>Попробуй увеличить бюджет или выбрать другую категорию.</p>
-    `;
-    return;
-  }
-
-  resultBox.innerHTML = `
-    <h3>Найдено предметов: ${result.length}</h3>
-    <p>Подходящие варианты по твоим параметрам:</p>
-
-    <div class="grid" style="margin-top:20px">
-      ${result.map(item => createCard(item)).join("")}
-    </div>
-  `;
-}
-
-// ------------------------------------
-// РЕЖИМ ПОДБОРА 2
-// ------------------------------------
-
-function updateBaseItems() {
-  const select = document.getElementById("baseItem");
-
-  const selected = items.filter(item =>
-    collection.includes(item.id)
-  );
-
-  select.innerHTML = selected.length
-    ? selected.map(item => `
-        <option value="${item.id}">
-          ${item.name}
-        </option>
-      `).join("")
-    : `<option value="">Сначала добавь предметы в коллекцию</option>`;
-}
-
-function findMatches() {
-  const id = Number(
-    document.getElementById("baseItem").value
-  );
-
-  const base = items.find(item => item.id === id);
-
-  const resultBox = document.getElementById("pickResult");
-
-  if (!base) {
-    resultBox.innerHTML = `
-      <h3>Не выбран предмет</h3>
-      <p>Сначала добавь что-нибудь в коллекцию.</p>
-    `;
-    return;
-  }
-
-  const matches = items.filter(item =>
-    item.category === base.category &&
-    item.id !== base.id
-  );
-
-  resultBox.innerHTML = `
-    <h3>Подбор к предмету: ${base.name}</h3>
-    <p>
-      Категория: ${base.category}.
-      Вот другие предметы этой категории:
-    </p>
-
-    <div class="grid" style="margin-top:20px">
-      ${matches.length
-        ? matches.map(item => createCard(item)).join("")
-        : `<div class="empty">Пока нет других вариантов.</div>`}
-    </div>
-  `;
-}
-
-// ------------------------------------
-// СТАТИСТИКА
-// ------------------------------------
-
-function updateStats() {
-  const total = items
-    .filter(item => collection.includes(item.id))
-    .reduce((sum, item) => sum + item.price, 0);
-
-  document.getElementById("catalogCount").textContent =
-    items.length;
-
-  document.getElementById("collectionCount").textContent =
-    collection.length;
-
-  document.getElementById("collectionValue").textContent =
-    total.toLocaleString("ru-RU") + " ₽";
-
-  document.getElementById("categoryCount").textContent =
-    new Set(items.map(item => item.category)).size;
-}
-
-// ------------------------------------
-// ОБНОВЛЕНИЕ ВСЕГО САЙТА
-// ------------------------------------
-
-function updateEverything() {
-  renderCatalog();
-  renderCollection();
-  updateStats();
-  updateBudget();
-  updateBaseItems();
-}
-
-// ------------------------------------
-// ЗАПУСК
-// ------------------------------------
-
-createFilters();
-updateEverything();
-
+stage.addEventListener("pointerdown",e=>{
+ dragging=true;lastX=e.clientX;lastY=e.clientY;
+ stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener("pointermove",e=>{
+ if(!dragging)return;
+ rotY+=(e.clientX-lastX)*.8;
+ rotX-=(e.clientY-lastY)*.8;
+ lastX=e.clientX;lastY=e.clientY;draw3D();
+});
+stage.addEventListener("pointerup",()=>dragging=false);
+stage.addEventListener("pointercancel",()=>dragging=false);
+function reset3D(){rotX=-20;rotY=25;zoom=1;draw3D()}
+function zoom3D(v){zoom=Math.max(.55,Math.min(1.8,zoom*v));draw3D()}
+
+initFilters();
+update();
+draw3D();
 </script>
 </body>
 </html>
